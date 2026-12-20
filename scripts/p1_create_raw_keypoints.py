@@ -131,15 +131,35 @@ def main():
     # ShuffleDance_04 : https://www.youtube.com/shorts/jSW51HNqrcs
     # ShuffleDance_05 : https://www.youtube.com/shorts/TSPN3xg7Rww
     # ---------------------------------------------------------------
-    url_list=["https://www.youtube.com/shorts/IOSqBuamEt0", 
-              "https://www.youtube.com/shorts/dUzs39-nNDk", 
-              "https://www.youtube.com/shorts/Xd5xQrDBjj0",
-              "https://www.youtube.com/shorts/HiGrOdJgB4U", 
-              "https://www.youtube.com/shorts/oTzHQjoGD8k"]
-    for url in url_list:
-        video_path, name = download_youtube(url)
-        extract_3d_keypoints(video_path, RAW_KEYPOINT_DIR, name)
-        # Optional : Diverse Types of Data
+    # url_list=["https://www.youtube.com/shorts/IOSqBuamEt0", 
+              # "https://www.youtube.com/shorts/dUzs39-nNDk", 
+              # "https://www.youtube.com/shorts/Xd5xQrDBjj0",
+              # "https://www.youtube.com/shorts/HiGrOdJgB4U", 
+              # "https://www.youtube.com/shorts/oTzHQjoGD8k"]
+    # for url in url_list:
+        # video_path, name = download_youtube(url)
+        # extract_3d_keypoints(video_path, RAW_KEYPOINT_DIR, name)
+        # # Optional : Diverse Types of Data
+    # ---- 테스트 영상 (학습에 쓰지 않음) ----
+    TEST_VIDEO_DIR = os.path.join(ROOT, "data", "test_videos")
+    os.makedirs(RAW_TEST_DIR, exist_ok=True)
+
+    # 1) test_videos 폴더의 영상 6개 (직접 찍은 5개 + 셔플댄스)
+    #    추출 완료. 다시 뽑을 때만 아래 4줄의 주석을 해제
+    # for file in sorted(os.listdir(TEST_VIDEO_DIR)):
+    #     if file.endswith(".mp4"):
+    #         name = file.replace(".mp4", "")
+    #         extract_3d_keypoints(os.path.join(TEST_VIDEO_DIR, file), RAW_TEST_DIR, name)
+
+    # 2) 셔플댄스 (YouTube, 학습 영상과 다른 크리에이터)
+    #    처음 한 번만 내려받아 test_videos/Test_ShuffleDance.mp4로 옮겼고, 이후에는 위 1)에서 함께 처리됨
+    # video_path, _ = download_youtube("https://www.youtube.com/shorts/TvPN2fHF3O4")
+    # extract_3d_keypoints(video_path, RAW_TEST_DIR, "Test_ShuffleDance")
+
+    # ---- 실험 3: 가장 긴 Plie_05(조각 219개)를 짧은 영상으로 교체 ----
+    #    기존 Plie_05 : https://www.youtube.com/shorts/YEvNGDxH41I (3302프레임)
+    #    새 Plie_05   : data/raw_videos/Plie_05_new.mp4 (358프레임)
+    extract_3d_keypoints(os.path.join(RAW_VIDEO_DIR, "Plie_05_new.mp4"), RAW_KEYPOINT_DIR, "Plie_05")
 
 if __name__ == "__main__":
     main()

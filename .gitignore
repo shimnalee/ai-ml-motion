@@ -1,0 +1,35 @@
+# 영상은 올리지 않음 (원본 · 테스트 · 데모)
+*.mp4
+*.mov
+data/raw_videos/
+data/test_videos/
+data/demo/
+data/submission/
+
+# Unity 녹화 중간 파일
+data/unity_frames/
+data/unity_frames2/
+data/unity_frames3/
+data/unity_final/
+*.tar
+data/unity_sheet*.jpg
+
+# 다시 만들 수 있는 중간 결과 · 백업
+data/processed/
+data/output/
+data/model_backup/
+*.bak
+__pycache__/
+.vscode/
+
+# 이전 실습(MNIST) 파일
+data/MNIST/
+data/my_digits/
+baseline_model.pth
+cnn_model.pth
+comparison.png
+my_digits_comparison.png
+my_digits_result.png
+scripts/ex2_mnist.py
+scripts/ex2_mnist_cnn.py
+scripts/task2_my_digit.py
