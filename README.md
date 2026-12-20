@@ -12,7 +12,7 @@
 
 ## 1. 환경 설치
 
-- Python 3.10
+- Python 3.9 (실행에 쓴 환경: conda `ai_ml`, Python 3.9.25)
 
 ```bash
 pip install -r requirements.txt
